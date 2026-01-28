@@ -1,0 +1,55 @@
+<section class="form-wrapper">
+
+    <div class="form-card">
+        <h2>Editar Producto</h2>
+
+        <form [formGroup]="form" (ngSubmit)="submit()">
+
+            <div class="row">
+                <div class="field">
+                    <label>ID</label>
+                    <input formControlName="id" />
+                </div>
+
+                <div class="field">
+                    <label>Nombre</label>
+                    <input formControlName="name" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="field">
+                    <label>Descripción</label>
+                    <input formControlName="description" />
+                </div>
+
+                <div class="field">
+                    <label>Logo</label>
+                    <input formControlName="logo" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="field">
+                    <label>Fecha Liberación</label>
+                    <input type="date" formControlName="date_release" />
+                </div>
+
+                <div class="field">
+                    <label>Fecha Revisión</label>
+                    <input type="date" formControlName="date_revision" class="readonly" />
+                </div>
+            </div>
+
+            <p class="error" *ngIf="error">{{ error }}</p>
+
+            <div class="actions">
+                <button type="submit" class="btn-primary" [disabled]="submitting">
+                    {{ submitting ? 'Guardando...' : 'Guardar Cambios' }}
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+</section>

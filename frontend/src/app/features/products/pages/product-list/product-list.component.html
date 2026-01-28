@@ -1,0 +1,97 @@
+<section class="products-container">
+
+    <!-- Header -->
+    <div class="products-header">
+        <input type="text" placeholder="Search..." [(ngModel)]="searchTerm" (input)="applyFilters()" />
+
+        <button class="btn-primary" routerLink="/create">
+            Agregar
+        </button>
+    </div>
+
+    <!-- Tabla -->
+    <div class="table-wrapper" *ngIf="!loading && filteredProducts.length > 0">
+        <table>
+            <thead>
+                <tr>
+                    <th>Logo</th>
+                    <th>Nombre del producto</th>
+                    <th>Descripción</th>
+                    <th>Fecha de liberación</th>
+                    <th>Fecha de reestructuración</th>
+                    <th></th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr *ngFor="let product of filteredProducts">
+                    <td>
+                        <div class="logo-circle">
+                            <img src="{{ product.logo }}" alt="logo">
+                        </div>
+                    </td>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.description }}</td>
+                    <td>{{ product.date_release | date:'dd/MM/yyyy' }}</td>
+                    <td>{{ product.date_revision | date:'dd/MM/yyyy' }}</td>
+                    <td class="menu">
+                        <div class="menu-wrapper">
+                            <button class="menu-trigger" (click)="toggleMenu(product.id)">
+                                ⋮
+                            </button>
+
+                            <div class="menu-dropdown" *ngIf="openMenuId === product.id">
+                                <button (click)="edit(product.id)">Editar</button>
+                                <button class="danger" (click)="confirmDelete(product)">
+                                    Eliminar
+                                </button>
+                            </div>
+                        </div>
+                    </td>
+
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Estados -->
+    <p *ngIf="loading">Cargando productos...</p>
+
+    <p *ngIf="!loading && filteredProducts.length === 0">
+        No existen productos registrados.
+    </p>
+
+    <!-- Footer -->
+    <div class="products-footer" *ngIf="!loading && filteredProducts.length > 0">
+        <span>{{ filteredProducts.length }} Resultados</span>
+
+        <select [(ngModel)]="pageSize" (change)="applyFilters()">
+            <option [value]="5">5</option>
+            <option [value]="10">10</option>
+            <option [value]="20">20</option>
+        </select>
+    </div>
+    <!-- Modal eliminar -->
+    <div class="modal-backdrop" *ngIf="showDeleteModal">
+        <div class="modal-card">
+
+            <p class="modal-text">
+                ¿Estás seguro de eliminar el producto
+                <strong>{{ productToDelete?.name }}</strong>?
+            </p>
+
+            <hr />
+
+            <div class="modal-actions">
+                <button class="btn-cancel" (click)="cancelDelete()">
+                    Cancelar
+                </button>
+                <button class="btn-confirm" (click)="deleteProduct()">
+                    Confirmar
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+</section>

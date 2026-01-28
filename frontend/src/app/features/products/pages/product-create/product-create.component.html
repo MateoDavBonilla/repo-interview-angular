@@ -1,0 +1,66 @@
+<section class="form-wrapper">
+
+  <div class="form-card">
+    <h2>Formulario de Registro</h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+
+      <div class="row">
+        <div class="field" [class.invalid]="form.get('id')?.touched && form.get('id')?.invalid">
+          <label>ID</label>
+          <input formControlName="id" />
+          <small *ngIf="form.get('id')?.touched && form.get('id')?.invalid">
+            ID no válido
+          </small>
+        </div>
+
+        <div class="field" [class.invalid]="form.get('name')?.touched && form.get('name')?.invalid">
+          <label>Nombre</label>
+          <input formControlName="name" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field" [class.invalid]="form.get('description')?.touched && form.get('description')?.invalid">
+          <label>Descripción</label>
+          <input formControlName="description" />
+          <small *ngIf="form.get('description')?.touched && form.get('description')?.invalid">
+            Este campo es requerido
+          </small>
+        </div>
+
+        <div class="field" [class.invalid]="form.get('logo')?.touched && form.get('logo')?.invalid">
+          <label>Logo</label>
+          <input formControlName="logo" />
+          <small *ngIf="form.get('logo')?.touched && form.get('logo')?.invalid">
+            Este campo es requerido
+          </small>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Fecha Liberación</label>
+          <input type="date" formControlName="date_release" [min]="today" />
+          <small *ngIf="    f['date_release']?.touched &&    f['date_release']?.errors?.['minToday']  ">
+            La fecha de liberación no puede ser anterior a hoy
+          </small>
+        </div>
+
+        <div class="field">
+          <label>Fecha Revisión</label>
+          <input type="date" formControlName="date_revision" class="readonly" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-secondary" (click)="reset()">Reiniciar</button>
+        <button type="submit" class="btn-primary" [disabled]="submitting">
+          {{ submitting ? 'Enviando...' : 'Enviar' }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+</section>
